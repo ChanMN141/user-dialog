@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management Dashboard</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f4f4f4;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #004ecc;
+        }
+
+        /* Modal Styling */
+        #modal {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.45);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-box {
+            background: white;
+            width: 320px;
+            padding: 20px;
+            border-radius: 8px;
+            animation: pop 0.25s ease-out;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .cancel-btn {
+            background: #555;
+        }
+
+        .cancel-btn:hover {
+            background: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>User Management Dashboard</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Fullname</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="userList">
+            <!-- Users appear dynamically -->
+        </tbody>
+    </table>
+
+    <br>
+    <button id="openModalBtn">Add New User</button>
+
+    <!-- Modal -->
+    <div id="modal">
+        <div class="modal-box">
+            <h3>Add New User</h3>
+
+            <form id="userForm">
+                <label>Username</label>
+                <input type="text" id="username" required>
+
+                <label>Fullname</label>
+                <input type="text" id="fullname" required>
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+                <button type="submit">Add User</button>
+                <button type="button" class="cancel-btn" id="closeModalBtn">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("modal");
+        const openModalBtn = document.getElementById("openModalBtn");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const userForm = document.getElementById("userForm");
+        const userList = document.getElementById("userList");
+
+        // OPEN MODAL
+        openModalBtn.onclick = () => {
+            modal.style.display = "flex";
+        };
+
+        // CLOSE MODAL
+        closeModalBtn.onclick = () => {
+            modal.style.display = "none";
+        };
+
+        // CLOSE MODAL WHEN CLICKING OUTSIDE BOX
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        };
+
+        // FORM SUBMIT → ADD USER
+        userForm.onsubmit = function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const fullname = document.getElementById("fullname").value;
+            const email = document.getElementById("email").value;
+
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${username}</td>
+                <td>${fullname}</td>
+                <td>${email}</td>
+            `;
+
+            userList.appendChild(row);
+
+            // Clear form
+            userForm.reset();
+
+            // Close modal
+            modal.style.display = "none";
+        };
+    </script>
+
+</body>
+</html>
